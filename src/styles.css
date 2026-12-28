@@ -1,9 +1,33 @@
-:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+:root {
+  --bg: #0b1622; --panel: #13243a; --line: #27405c;
+  --text: #e8f0f8; --muted: #8fa6bf; --accent: #f2b134;
+  font-family: system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
 html, body, #root, .app { height: 100%; margin: 0; }
-.app, main { display: flex; flex-direction: column; }
-main { flex: 1; min-height: 0; }
-nav, form { display: flex; gap: 1rem; padding: .75rem; }
-nav a.active { font-weight: 700; }
-input { flex: 1; min-width: 0; }
-p, output { margin: 0; padding: 0 .75rem .5rem; }
-.map { flex: 1; min-height: 300px; }
+body { background: var(--bg); color: var(--text); overflow: hidden; }
+
+/* Let the map take all the remaining height */
+.app, main, .view { display: flex; flex-direction: column; }
+main, .view { flex: 1; min-height: 0; }
+.view[hidden] { display: none; }
+.map { flex: 1; min-height: 0; }
+.globe { background: radial-gradient(circle at center, #1b3a5e, #050a12 70%); }
+
+/* Top bar */
+nav { display: flex; align-items: center; gap: .5rem; padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
+nav strong { margin-right: auto; font-size: 1.1rem; }
+nav a { color: var(--muted); text-decoration: none; padding: .35rem .8rem; border-radius: 6px; }
+nav a:hover { color: var(--text); }
+nav a.active { color: var(--text); background: var(--panel); }
+
+/* 2D / 3D switch */
+.toolbar { display: flex; gap: 4px; width: fit-content; margin: .6rem 1rem; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.toolbar button { font: inherit; font-weight: 600; padding: .35rem 1.2rem; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
+.toolbar button:hover { color: var(--text); }
+.toolbar button[aria-pressed='true'] { background: var(--accent); color: var(--bg); }
+
+/* Coordinates */
+output { display: block; min-height: 2.2rem; padding: .45rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+.about { padding: 2rem 1rem; }
